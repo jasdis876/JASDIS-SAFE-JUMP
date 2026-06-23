@@ -6,30 +6,46 @@
 <title>JASDIS Safe Jump: STI Prevention Game</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:#0d0f1a;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:Segoe UI,Tahoma,sans-serif;padding:14px;user-select:none;touch-action:manipulation}
-.game-wrapper{width:100%;max-width:880px;background:linear-gradient(145deg,#1a1f2f,#0e121f);border-radius:28px;padding:18px;box-shadow:0 20px 60px rgba(0,0,0,.75);border:1px solid rgba(255,255,255,.06)}
-.header{text-align:center;color:white;margin-bottom:12px}
+body{background:#0d0f1a;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:Segoe UI,Tahoma,sans-serif;padding:10px;user-select:none;touch-action:manipulation}
+.game-wrapper{width:100%;max-width:900px;background:linear-gradient(145deg,#1a1f2f,#0e121f);border-radius:24px;padding:14px;box-shadow:0 20px 60px rgba(0,0,0,.75)}
+.header{text-align:center;color:white;margin-bottom:8px}
 .header h1{font-size:clamp(20px,4vw,34px);color:#facc15}
-.header p{font-size:12px;color:rgba(255,255,255,.45);margin-top:4px}
-.game-container{position:relative;overflow:hidden;border-radius:20px;background:#141a28;aspect-ratio:800/400}
+.header p{font-size:12px;color:rgba(255,255,255,.5)}
+.game-container{position:relative;overflow:hidden;border-radius:18px;background:#141a28;aspect-ratio:800/400}
 canvas{width:100%;height:100%;display:block;touch-action:none;cursor:pointer}
-.hud{position:absolute;top:14px;left:16px;right:16px;display:flex;justify-content:space-between;z-index:5;pointer-events:none}
-.score-box{background:rgba(0,0,0,.62);color:white;padding:7px 14px;border-radius:30px;font-weight:700;font-size:16px;border:1px solid rgba(255,255,255,.08)}
-.score-box small{color:rgba(255,255,255,.45);margin-right:5px}
-.message{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.85);background:rgba(0,0,0,.84);color:white;padding:15px 26px;border-radius:50px;opacity:0;transition:.25s ease;z-index:7;max-width:92%;text-align:center;font-size:18px;font-weight:650;pointer-events:none}
+.hud{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;z-index:5;pointer-events:none}
+.score-box{background:rgba(0,0,0,.65);color:white;padding:7px 13px;border-radius:30px;font-weight:700;font-size:16px}
+.score-box small{color:rgba(255,255,255,.5);margin-right:4px}
+.message{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%) scale(.9);background:rgba(0,0,0,.86);color:white;padding:14px 24px;border-radius:50px;opacity:0;transition:.25s ease;z-index:7;max-width:92%;text-align:center;font-size:17px;font-weight:650;pointer-events:none}
 .message.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
-.overlay{position:absolute;inset:0;background:rgba(0,0,0,.8);display:flex;flex-direction:column;align-items:center;justify-content:center;color:white;text-align:center;padding:24px;z-index:10}
+.overlay{position:absolute;inset:0;background:rgba(0,0,0,.82);display:flex;flex-direction:column;align-items:center;justify-content:center;color:white;text-align:center;padding:20px;z-index:10}
 .overlay.hidden{display:none}
-.overlay h2{font-size:clamp(26px,5vw,44px);color:#facc15;margin-bottom:8px}
+.overlay h2{font-size:clamp(25px,5vw,42px);color:#facc15;margin-bottom:8px}
 .overlay p{max-width:540px;color:rgba(255,255,255,.72);font-size:15px;margin-bottom:14px}
 .character-select{display:flex;gap:10px;margin:8px 0 16px}
 .character-select button{padding:10px 22px;font-size:15px;background:#1e293b;color:white;border:1px solid rgba(255,255,255,.12);box-shadow:none}
 .character-select button.active{background:linear-gradient(135deg,#facc15,#f59e0b);color:#0d0f1a}
-button{border:0;border-radius:40px;padding:13px 36px;background:linear-gradient(135deg,#facc15,#f59e0b);color:#0d0f1a;font-size:18px;font-weight:800;cursor:pointer;box-shadow:0 8px 25px rgba(250,204,21,.25)}
-button:active{transform:scale(.96)}
-.controls{text-align:center;color:rgba(255,255,255,.35);font-size:12px;margin-top:10px}
-.footer{text-align:center;margin-top:8px;font-size:10px;color:rgba(255,255,255,.28)}
-@media(max-width:600px){.game-wrapper{padding:10px;border-radius:18px}.score-box{font-size:13px;padding:5px 10px}.message{font-size:14px;padding:12px 18px;border-radius:24px}button{font-size:16px;padding:11px 28px}}
+button{border:0;border-radius:40px;padding:13px 36px;background:linear-gradient(135deg,#facc15,#f59e0b);color:#0d0f1a;font-size:18px;font-weight:800;cursor:pointer}
+.mobile-controls{display:flex;gap:10px;margin-top:10px}
+.mobile-controls button{flex:1;padding:18px 8px;border-radius:18px;font-size:20px}
+.duck-btn{background:linear-gradient(135deg,#38bdf8,#0284c7);color:white}
+.controls{text-align:center;color:rgba(255,255,255,.35);font-size:12px;margin-top:8px}
+.footer{text-align:center;margin-top:6px;font-size:10px;color:rgba(255,255,255,.3)}
+@media(max-width:600px){
+ body{padding:2px;align-items:flex-start}
+ .game-wrapper{width:100%;max-width:100%;padding:5px;border-radius:10px}
+ .header{margin-bottom:4px}
+ .header h1{font-size:20px}
+ .header p{font-size:11px}
+ .game-container{aspect-ratio:16/13;border-radius:12px}
+ .score-box{font-size:14px;padding:6px 10px}
+ .message{font-size:14px;padding:11px 16px;border-radius:22px}
+ .overlay h2{font-size:26px}
+ .overlay p{font-size:13px}
+ .character-select button{font-size:14px;padding:9px 16px}
+ .mobile-controls button{font-size:20px;padding:20px 8px}
+ .controls{font-size:11px}
+}
 </style>
 </head>
 <body>
@@ -52,7 +68,7 @@ button:active{transform:scale(.96)}
 
     <div class="overlay" id="startScreen">
       <h2>JASDIS Safe Jump</h2>
-      <p>Choose your player, then jump over the red STI risk viruses.</p>
+      <p>Choose your player. Jump over low red viruses and duck under high ones.</p>
       <div class="character-select">
         <button id="maleBtn" class="active">👨 Male</button>
         <button id="femaleBtn">👩 Female</button>
@@ -67,7 +83,12 @@ button:active{transform:scale(.96)}
     </div>
   </div>
 
-  <div class="controls">Press SPACE / ↑ or tap the screen to jump</div>
+  <div class="mobile-controls">
+    <button id="jumpBtn">⬆ JUMP</button>
+    <button id="duckBtn" class="duck-btn">⬇ DUCK</button>
+  </div>
+
+  <div class="controls">Keyboard: SPACE / ↑ to jump, ↓ to duck</div>
   <div class="footer">Made by Glenroy Griffiths, JASDIS President 2024–2026</div>
 </div>
 
@@ -84,14 +105,18 @@ const startScreen=document.getElementById("startScreen");
 const gameOverScreen=document.getElementById("gameOverScreen");
 const startBtn=document.getElementById("startBtn");
 const restartBtn=document.getElementById("restartBtn");
+const jumpBtn=document.getElementById("jumpBtn");
+const duckBtn=document.getElementById("duckBtn");
 const maleBtn=document.getElementById("maleBtn");
 const femaleBtn=document.getElementById("femaleBtn");
 
 const W=800,H=400;
 const GROUND=300;
+const PLAYER_H=70;
+const PLAYER_TOP_ON_GROUND=GROUND-PLAYER_H;
 const GRAVITY=.58;
 const JUMP=-16;
-const BASE_SPEED=2.5;
+const BASE_SPEED=2.4;
 const MAX_SPEED=10;
 
 let character="male";
@@ -105,30 +130,24 @@ const messages=[
  "❤️ Protect yourself and your partner.",
  "🩺 Early treatment prevents complications.",
  "📢 Partner notification helps stop transmission.",
- "🌟 Prevention is responsibility.",
- "💪 Safe choices protect futures.",
  "👀 Some STIs have no symptoms.",
  "✅ Testing is smart, not shameful.",
- "🧬 STIs can affect anyone who is sexually active.",
  "💬 Talk honestly with your partner about testing.",
  "📍 Visit your nearest clinic for STI services.",
  "⏰ Do not delay treatment if symptoms appear.",
  "🤝 Partner services help break transmission chains.",
- "🧾 Complete your treatment exactly as advised.",
+ "🧾 Complete treatment exactly as advised.",
  "🚫 Avoid sex until treatment is completed when advised.",
- "🧴 Condoms reduce the risk of many STIs.",
  "🧠 Prevention starts with informed choices.",
  "🏥 Health workers are there to help, not judge.",
- "🔁 Regular testing protects your health.",
- "🧪 A negative test today does not replace future testing.",
  "📞 Seek care early if exposed to an STI.",
  "💊 Treatment works best when started early.",
  "👥 Protecting partners protects the community.",
- "🛑 Untreated STIs can cause serious complications.",
  "🌍 Breaking the chain of transmission starts with you.",
- "🧑‍⚕️ Ask a trained health worker for correct advice.",
- "📢 No shame. Get tested and treated.",
- "🛡️ Safer sex is a shared responsibility."
+ "🧪 Regular screening helps find infections early.",
+ "🛑 Untreated STIs may cause complications.",
+ "🤝 Partner treatment helps prevent reinfection.",
+ "📢 No shame. Get tested and treated."
 ];
 
 let player,obstacles,particles,score,speed,frame,spawn,gameState,msgTimer;
@@ -137,7 +156,7 @@ maleBtn.onclick=()=>{character="male";maleBtn.classList.add("active");femaleBtn.
 femaleBtn.onclick=()=>{character="female";femaleBtn.classList.add("active");maleBtn.classList.remove("active")};
 
 function reset(){
- player={x:120,y:GROUND,w:44,h:64,vy:0,jumping:false};
+ player={x:120,y:PLAYER_TOP_ON_GROUND,w:44,h:PLAYER_H,vy:0,jumping:false,ducking:false,duckTimer:0};
  obstacles=[];
  particles=[];
  score=0;
@@ -161,11 +180,13 @@ function gameOver(){
  if(gameState==="over")return;
  gameState="over";
  finalScoreEl.textContent=score;
+
  if(score>best){
    best=score;
    localStorage.setItem("jasdisSafeJumpBest",best);
    bestEl.textContent=best;
  }
+
  gameOverScreen.classList.remove("hidden");
  burst(player.x+25,player.y+25,35,"#ef4444");
 }
@@ -173,11 +194,26 @@ function gameOver(){
 function jump(){
  if(gameState==="ready"){start();return}
  if(gameState==="over"){start();return}
- if(!player.jumping){
+
+ if(!player.jumping && !player.ducking){
    player.vy=JUMP;
    player.jumping=true;
    burst(player.x+22,GROUND,10,"#facc15");
  }
+}
+
+function duck(){
+ if(gameState==="ready"){start();return}
+ if(gameState==="over"){start();return}
+
+ if(!player.jumping){
+   player.ducking=true;
+   player.duckTimer=36;
+ }
+}
+
+function stopDuck(){
+ if(player) player.ducking=false;
 }
 
 function showMessage(){
@@ -187,11 +223,18 @@ function showMessage(){
 }
 
 function spawnObstacle(){
+ const high=Math.random()<0.42 && score>2;
+
  obstacles.push({
    x:W+30,
-   y:GROUND-28,
-   w:30,
-   h:28,
+
+   /* Low virus = foot level, jump over.
+      High virus = chest/head level, duck under. */
+   y:high ? GROUND-88 : GROUND-24,
+
+   w:high ? 34 : 30,
+   h:high ? 34 : 24,
+   type:high ? "high" : "low",
    counted:false,
    wobble:Math.random()*100
  });
@@ -211,11 +254,16 @@ function update(){
 
  speed=Math.min(MAX_SPEED,BASE_SPEED+(score*.08));
 
+ if(player.duckTimer>0){
+   player.duckTimer--;
+   if(player.duckTimer===0)player.ducking=false;
+ }
+
  player.vy+=GRAVITY;
  player.y+=player.vy;
 
- if(player.y>=GROUND){
-   player.y=GROUND;
+ if(player.y>=PLAYER_TOP_ON_GROUND){
+   player.y=PLAYER_TOP_ON_GROUND;
    player.vy=0;
    player.jumping=false;
  }
@@ -223,31 +271,22 @@ function update(){
  spawn--;
  if(spawn<=0){
    spawnObstacle();
-   spawn=Math.max(58,120-(score*2));
+   spawn=Math.max(56,122-(score*2));
  }
 
  for(let i=obstacles.length-1;i>=0;i--){
    const o=obstacles[i];
    o.x-=speed;
 
-   /*
-     Better collision:
-     This box covers the visible body, legs, and head more fairly.
-     If the red virus touches this box, game over.
-   */
-   const playerBox={
-     x:player.x+4,
-     y:player.y-6,
-     w:player.w-8,
-     h:player.h+14
-   };
+   let playerBox;
 
-   const virusBox={
-     x:o.x+2,
-     y:o.y+2,
-     w:o.w-4,
-     h:o.h-4
-   };
+   if(player.ducking){
+     playerBox={x:player.x+5,y:player.y+42,w:player.w-10,h:26};
+   }else{
+     playerBox={x:player.x+5,y:player.y+2,w:player.w-10,h:player.h-2};
+   }
+
+   const virusBox={x:o.x+2,y:o.y+2,w:o.w-4,h:o.h-4};
 
    if(
      playerBox.x < virusBox.x + virusBox.w &&
@@ -267,7 +306,7 @@ function update(){
      burst(o.x+15,o.y+14,18,"#34d399");
    }
 
-   if(o.x+o.w<-20)obstacles.splice(i,1);
+   if(o.x+o.w<-30)obstacles.splice(i,1);
  }
 
  for(let i=particles.length-1;i>=0;i--){
@@ -314,8 +353,15 @@ function drawBackground(){
 }
 
 function drawPlayer(){
- const x=player.x,y=player.y;
- const bounce=player.jumping?0:Math.sin(frame*.15)*1.5;
+ const x=player.x;
+ const y=player.y;
+ const crouch=player.ducking;
+ const bounce=player.jumping||crouch?0:Math.sin(frame*.15)*1.5;
+
+ const feetY=y+PLAYER_H;
+ const bodyY=crouch?feetY-24:y+28+bounce;
+ const bodyH=crouch?16:30;
+ const headY=crouch?feetY-34:y+14+bounce;
 
  ctx.fillStyle="rgba(0,0,0,.25)";
  ctx.beginPath();
@@ -324,64 +370,63 @@ function drawPlayer(){
 
  ctx.fillStyle=character==="male"?"#f59e0b":"#fbbf24";
  ctx.beginPath();
- ctx.arc(x+22,y+10+bounce,16,0,Math.PI*2);
+ ctx.arc(x+22,headY,14,0,Math.PI*2);
  ctx.fill();
 
  ctx.fillStyle=character==="male"?"#78350f":"#3f1d0b";
  if(character==="female"){
    ctx.beginPath();
-   ctx.arc(x+22,y+8+bounce,18,Math.PI,0);
+   ctx.arc(x+22,headY-2,16,Math.PI,0);
    ctx.fill();
-   ctx.fillRect(x+6,y+8+bounce,7,17);
-   ctx.fillRect(x+31,y+8+bounce,7,17);
  }else{
    ctx.beginPath();
-   ctx.arc(x+22,y+3+bounce,12,Math.PI,0);
+   ctx.arc(x+22,headY-7,11,Math.PI,0);
    ctx.fill();
  }
 
  ctx.fillStyle="#111827";
  ctx.beginPath();
- ctx.arc(x+16,y+8+bounce,2.4,0,Math.PI*2);
- ctx.arc(x+28,y+8+bounce,2.4,0,Math.PI*2);
+ ctx.arc(x+16,headY-2,2.2,0,Math.PI*2);
+ ctx.arc(x+28,headY-2,2.2,0,Math.PI*2);
  ctx.fill();
 
  ctx.fillStyle=character==="male"?"#3b82f6":"#ec4899";
- roundRect(x+8,y+25+bounce,28,30,6);
+ roundRect(x+8,bodyY,28,bodyH,6);
  ctx.fill();
 
  ctx.strokeStyle="#f59e0b";
  ctx.lineWidth=5;
  ctx.lineCap="round";
  ctx.beginPath();
- ctx.moveTo(x+9,y+32);
- ctx.lineTo(x-2,y+45);
- ctx.moveTo(x+35,y+32);
- ctx.lineTo(x+47,y+45);
+ ctx.moveTo(x+9,bodyY+7);
+ ctx.lineTo(x-2,bodyY+13);
+ ctx.moveTo(x+35,bodyY+7);
+ ctx.lineTo(x+47,bodyY+13);
  ctx.stroke();
 
  ctx.strokeStyle=character==="male"?"#1d4ed8":"#be185d";
  ctx.lineWidth=6;
- const step=player.jumping?0:Math.sin(frame*.2)*7;
+ const step=crouch?0:(player.jumping?0:Math.sin(frame*.2)*7);
+
  ctx.beginPath();
- ctx.moveTo(x+16,y+55);
- ctx.lineTo(x+12+step,y+70);
- ctx.moveTo(x+29,y+55);
- ctx.lineTo(x+33-step,y+70);
+ ctx.moveTo(x+16,bodyY+bodyH);
+ ctx.lineTo(x+12+step,feetY);
+ ctx.moveTo(x+29,bodyY+bodyH);
+ ctx.lineTo(x+33-step,feetY);
  ctx.stroke();
 
  ctx.fillStyle="#111827";
- ctx.fillRect(x+6+step,y+68,12,5);
- ctx.fillRect(x+27-step,y+68,12,5);
+ ctx.fillRect(x+6+step,feetY-2,12,5);
+ ctx.fillRect(x+27-step,feetY-2,12,5);
 }
 
 function drawObstacle(o){
  const cx=o.x+o.w/2;
  const cy=o.y+o.h/2;
- const r=10+Math.sin(frame*.06+o.wobble)*.8;
+ const r=(o.type==="high"?12:10)+Math.sin(frame*.06+o.wobble)*.8;
 
- const glow=ctx.createRadialGradient(cx,cy,2,cx,cy,25);
- glow.addColorStop(0,"rgba(255,255,255,.55)");
+ const glow=ctx.createRadialGradient(cx,cy,2,cx,cy,26);
+ glow.addColorStop(0,"rgba(255,255,255,.6)");
  glow.addColorStop(.35,"rgba(239,68,68,.95)");
  glow.addColorStop(1,"rgba(127,29,29,.25)");
  ctx.fillStyle=glow;
@@ -452,11 +497,11 @@ function draw(){
  drawPlayer();
  drawParticles();
 
- if(gameState==="playing"&&frame<140){
-   ctx.fillStyle="rgba(255,255,255,.55)";
+ if(gameState==="playing"&&frame<150){
+   ctx.fillStyle="rgba(255,255,255,.6)";
    ctx.font="15px Segoe UI";
    ctx.textAlign="center";
-   ctx.fillText("Tap or press SPACE to jump",W/2,62);
+   ctx.fillText("Jump over low viruses. Duck under high viruses.",W/2,62);
  }
 }
 
@@ -471,12 +516,40 @@ document.addEventListener("keydown",e=>{
    e.preventDefault();
    jump();
  }
+
+ if(e.key==="ArrowDown"){
+   e.preventDefault();
+   duck();
+ }
+});
+
+document.addEventListener("keyup",e=>{
+ if(e.key==="ArrowDown")stopDuck();
 });
 
 canvas.addEventListener("click",jump);
 canvas.addEventListener("touchstart",e=>{
  e.preventDefault();
  jump();
+},{passive:false});
+
+jumpBtn.addEventListener("click",jump);
+jumpBtn.addEventListener("touchstart",e=>{
+ e.preventDefault();
+ jump();
+},{passive:false});
+
+duckBtn.addEventListener("mousedown",duck);
+duckBtn.addEventListener("touchstart",e=>{
+ e.preventDefault();
+ duck();
+},{passive:false});
+
+duckBtn.addEventListener("mouseup",stopDuck);
+duckBtn.addEventListener("mouseleave",stopDuck);
+duckBtn.addEventListener("touchend",e=>{
+ e.preventDefault();
+ stopDuck();
 },{passive:false});
 
 startBtn.addEventListener("click",start);
